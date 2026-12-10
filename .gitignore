@@ -1,0 +1,21 @@
+# Exported characters and backups (personal data, portraits)
+*.json
+*.md
+!README.md
+*.pdf
+
+# Images other than the project icon (e.g. portraits)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+
+# Editor and OS files
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
