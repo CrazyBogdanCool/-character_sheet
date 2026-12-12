@@ -151,7 +151,33 @@ JSON із цього сайту, резервна копія або файл с�
 Плоский бонус	Flat bonus
 Повна копія, яку можна імпортувати назад	A full copy you can import back
 Позитивні ефекти	Positive effects
-Позначайте ✦ у предметів праворуч. Ліміт правил — 3.	Mark ✦ on items to the right. Rules limit — 3.
+Позначайте ✦ у предметів праворуч. Ліміт за правилами — 3, змінюється в «Домашніх правилах».	Mark ✦ on items to the right. The rules limit is 3; change it in House rules.
+Знайти зброю в базі та додати з атакою	Find a weapon in the library and add it with an attack
+Пошук звичайних предметів у базі	Search mundane items in the library
+Пошук магічних предметів у базі	Search magic items in the library
+Предмети	Items
+Магічні	Magic
+База заклинань і предметів	Spell & item library
+Магічні предмети	Magic items
+Назва англійською або слово з опису…	Name or a word from the description…
+Пошук у базі	Search the library
+Завантажити свіжу копію бази з інтернету	Download a fresh copy of the library
+⟳ Оновити базу	⟳ Refresh library
+Знайти в базі	Find in library
+Початкове спорядження класу	Class starting equipment
+Початкове спорядження	Starting equipment
+Додати зброю в «Атаки»	Add weapons to Attacks
+Одягнути обладунок і щит	Equip armor and shield
+Розкласти набір на окремі предмети	Unpack the pack into separate items
+Додати все до листа	Add everything to the sheet
+Оберіть предмет у виділеному списку	Choose an item in the highlighted list
+Базу оновлено	Library updated
+Не вдалося оновити базу. Працює збережена копія.	Could not update the library. The saved copy still works.
+Не вдалося завантажити базу. Перевірте інтернет: він потрібен лише для першого завантаження.	Could not load the library. Check your connection: it is only needed for the first download.
+✓ У листі	✓ On sheet
++ В атаки	+ To attacks
++ З атакою	+ With attack
++ Одягнути	+ Equip
 Показувати лише підготовлені	Show prepared only
 Покроковий майстер підвищення рівня: хіти, здібності, підклас, ASI, мультиклас	Step-by-step level-up wizard: hit points, features, subclass, ASI, multiclass
 Порада: Shift+клік — перевага, Ctrl+клік — завада.	Tip: Shift+click — advantage, Ctrl+click — disadvantage.

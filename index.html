@@ -216,6 +216,7 @@
           <section class="box sec" data-sec="attacks">
             <header class="sec-head"><h3>Атаки та заклинання</h3>
               <div class="sec-tools">
+                <button type="button" class="btn small ghost" data-action="open-lib" data-lib="gear" data-cat="Weapon" title="Знайти зброю в базі та додати з атакою"><i class="ico" data-ico="search"></i> Зброя</button>
                 <button type="button" class="btn small" data-action="add-row" data-add="attacks">+ Атака</button>
               </div>
             </header>
@@ -304,17 +305,20 @@
           <section class="box sec" data-sec="attune" id="attuneBox">
             <header class="sec-head"><h3>Налаштування</h3></header>
             <p class="attune-l">✦ <b data-calc="attuned"></b> магічних предметів</p>
-            <p class="muted small">Позначайте ✦ у предметів праворуч. Ліміт правил — 3.</p>
+            <p class="muted small">Позначайте ✦ у предметів праворуч. Ліміт за правилами — 3, змінюється в «Домашніх правилах».</p>
           </section>
         </div>
         <div class="col" data-stack="gear-main">
           <section class="box sec" data-sec="items">
             <header class="sec-head"><h3>Спорядження</h3>
               <div class="sec-tools">
+                <button type="button" class="btn small ghost" data-action="open-lib" data-lib="gear" title="Пошук звичайних предметів у базі"><i class="ico" data-ico="search"></i> Предмети</button>
+                <button type="button" class="btn small ghost" data-action="open-lib" data-lib="magic" title="Пошук магічних предметів у базі"><i class="ico" data-ico="search"></i> Магічні</button>
                 <button type="button" class="btn small" data-action="add-row" data-add="items">+ Предмет</button>
               </div>
             </header>
             <p class="hint">Щит — екіпіровано, ✦ — налаштовано. Перетягуйте ⠿ щоб змінити порядок.</p>
+            <button type="button" class="add-btn kit-open" data-action="open-kit"><i class="ico" data-ico="bag"></i> Початкове спорядження класу</button>
             <div class="rows" data-list="items" data-empty="Рюкзак порожній"></div>
           </section>
         </div>
@@ -493,6 +497,39 @@
     </div>
   </dialog>
 
+  <dialog id="dlgLib" class="dlg wide lib" aria-labelledby="libTitle">
+    <div class="dlg-in">
+      <header class="dlg-head"><h2 id="libTitle">База заклинань і предметів</h2><button type="button" class="icon-btn" data-action="close-dialog" aria-label="Закрити">✕</button></header>
+      <div class="seg">
+        <button type="button" class="seg-b" data-action="lib-tab" data-lib-tab="spells">Заклинання</button>
+        <button type="button" class="seg-b" data-action="lib-tab" data-lib-tab="gear">Предмети</button>
+        <button type="button" class="seg-b" data-action="lib-tab" data-lib-tab="magic">Магічні предмети</button>
+      </div>
+      <input id="libInput" type="search" placeholder="Назва англійською або слово з опису…" aria-label="Пошук у базі" autocomplete="off">
+      <div class="lib-filters" id="libFilters"></div>
+      <div class="lib-info"><span id="libInfo" aria-live="polite"></span><button type="button" class="btn small ghost" id="libRefresh" data-action="lib-refresh" title="Завантажити свіжу копію бази з інтернету">⟳ Оновити базу</button></div>
+      <ul class="lib-list" id="libList"></ul>
+      <p class="muted small lib-src" data-notr>D&amp;D 5e SRD 5.1 © Wizards of the Coast, CC BY 4.0 · dnd5eapi.co</p>
+    </div>
+  </dialog>
+
+  <dialog id="dlgKit" class="dlg wide" aria-labelledby="kitTitle">
+    <div class="dlg-in">
+      <header class="dlg-head"><h2 id="kitTitle">Початкове спорядження</h2><button type="button" class="icon-btn" data-action="close-dialog" aria-label="Закрити">✕</button></header>
+      <label class="field"><select id="kitClass"></select><span class="cap">Клас</span></label>
+      <div class="kit-body" id="kitBody"></div>
+      <div class="kit-opts">
+        <label class="check"><input type="checkbox" id="kitAttacks" checked> Додати зброю в «Атаки»</label>
+        <label class="check"><input type="checkbox" id="kitWear" checked> Одягнути обладунок і щит</label>
+        <label class="check"><input type="checkbox" id="kitUnpack"> Розкласти набір на окремі предмети</label>
+      </div>
+      <footer class="dlg-foot">
+        <button type="button" class="btn ghost" data-action="close-dialog">Скасувати</button>
+        <button type="button" class="btn" id="kitAdd" data-action="kit-add">Додати все до листа</button>
+      </footer>
+    </div>
+  </dialog>
+
   <dialog id="dlgConfirm" class="dlg narrow" aria-labelledby="confirmTitle">
     <form method="dialog" class="dlg-in">
       <header class="dlg-head"><h2 id="confirmTitle"></h2></header>
@@ -571,5 +608,7 @@
   <script src="js/app.js"></script>
   <script src="js/tools.js"></script>
   <script src="js/house.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/kits.js"></script>
 </body>
 </html>

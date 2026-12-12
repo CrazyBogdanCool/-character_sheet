@@ -328,7 +328,7 @@ function buildStatic() {
         </div>` : '<span class="muted small">необмежено</span>'}
       </header>
       <div class="rows" data-list="spells" data-level="${i}" data-empty="${i === 0 ? 'Немає замовлянь' : 'Немає заклинань цього рівня'}"></div>
-      <button type="button" class="add-btn" data-action="add-row" data-add="spells" data-level="${i}">+ Додати ${i === 0 ? 'замовляння' : 'заклинання'}</button>
+      <div class="add-pair"><button type="button" class="add-btn" data-action="add-row" data-add="spells" data-level="${i}">+ Додати ${i === 0 ? 'замовляння' : 'заклинання'}</button><button type="button" class="add-btn" data-action="open-lib" data-lib="spells" data-level="${i}">${ico('search')} Знайти в базі</button></div>
     </section>`).join('');
   const fill = (id, arr) => { $(id).innerHTML = arr.map(v => `<option value="${esc(tr(v))}">`).join(''); };
   fill('#dlAlign', ALIGNMENTS); fill('#dlDamage', DAMAGE_TYPES);
@@ -517,7 +517,7 @@ function calcDisplay(key) {
     case 'hdTotal': return C.hdText;
     case 'carry': return `${round1(C.weight)} / ${C.capacity} фнт`;
     case 'coinTotal': return `${round1(C.coinGp)} ${coinAbbr('gp', true)}`;
-    case 'attuned': return `${C.attuned} / 3`;
+    case 'attuned': return `${C.attuned} / ${C.attuneLimit}`;
     case 'round': return state.tracker.round;
     case 'classSummary': return classSummary(state);
     default: return '';
@@ -709,7 +709,9 @@ function toast(msg, { type = 'info', action, onAction, timeout = 3800 } = {}) {
   const dismiss = () => { clearTimeout(timer); el.classList.remove('show'); setTimeout(() => el.remove(), 350); };
   if (action) el.append(h('button', { type: 'button', class: 'toast-act', onclick: () => { onAction && onAction(); dismiss(); } }, action));
   el.append(h('button', { type: 'button', class: 'toast-x', 'aria-label': 'Закрити', onclick: dismiss }, '✕'));
-  $('#toasts').append(el);
+  const box = $('#toasts'); const host = $$('dialog[open]').pop() || document.body;
+  if (box.parentNode !== host) host.append(box);
+  box.append(el);
   requestAnimationFrame(() => el.classList.add('show'));
   timer = setTimeout(dismiss, timeout);
   el.addEventListener('pointerenter', () => clearTimeout(timer));
@@ -1525,6 +1527,7 @@ function bindEvents() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); });
   window.addEventListener('pagehide', () => flushSave());
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(growAll, 200); });
+  document.addEventListener('close', () => ($$('dialog[open]').pop() || document.body).append($('#toasts')), true);
   window.addEventListener('beforeprint', () => { growAllForce(); printMirrors(true); });
   window.addEventListener('afterprint', () => printMirrors(false));
   $('#rollCard').addEventListener('pointerleave', () => { clearTimeout(rollTimer); rollTimer = setTimeout(() => { $('#rollCard').hidden = true; }, 2500); });
