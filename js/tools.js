@@ -211,7 +211,7 @@ function renderLevelUp() {
     r1.forEach(x => { const o = r0.find(y => y.key === x.key); if (!o) changes.push(['Новий ресурс', `<b>${esc(x.name)}</b> ×${x.max >= 99 ? '∞' : x.max}`]); else if (o.max !== x.max || o.name !== x.name) changes.push([esc(x.name.split(' (')[0]), `${o.max >= 99 ? '∞' : o.max} → <b>${x.max >= 99 ? '∞' : x.max}</b>${o.name !== x.name ? ` (${esc(x.name.match(/\((.+)\)/)?.[1] || '')})` : ''}`]); });
     const i0 = Rules.info(state, mods, C.prof), i1 = Rules.info(P.next, mods, Rules.profAt(nextTotal));
     i1.forEach(([k2, v]) => { const o = i0.find(y => y[0] === k2); if (!o || String(o[1]) !== String(v)) changes.push([k2, `${o ? o[1] + ' → ' : ''}<b>${v}</b>`]); });
-    if (XP_TABLE[nextTotal - 1] > num(state.xp)) changes.push(['Досвід', `для ${nextTotal} рівня потрібно ${XP_TABLE[nextTotal - 1]} (зараз ${state.xp}) — без досвіду (milestone) це нормально`]);
+    if (XP_TABLE[nextTotal - 1] > num(state.xp)) changes.push(['Досвід', `для ${nextTotal} рівня потрібно ${XP_TABLE[nextTotal - 1]} (зараз ${num(state.xp)}) — без досвіду (milestone) це нормально`]);
     html += `<section class="lu-step"><h3>4. Що зміниться в числах</h3>${changes.length ? `<dl class="lu-changes">${changes.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : '<p class="muted">Без змін у числах.</p>'}</section>`;
   }
   body.innerHTML = html;

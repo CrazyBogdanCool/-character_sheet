@@ -24,7 +24,7 @@ JSON із цього сайту, резервна копія або файл с�
 Імпорт JSON	Import JSON
 Інструменти	Tools
 Інтелект	Intelligence
-Інтерактивний лист персонажа D&D 5e українською: автозбереження, кубики, теми, трекер бою, експорт.	Interactive D&D 5e character sheet: autosave, dice, themes, combat tracker, export.
+Інтерактивний лист персонажа 5E українською: автозбереження, кубики, теми, трекер бою, експорт.	Interactive 5E character sheet: autosave, dice, themes, combat tracker, export.
 Інше	Other
 Ініціатива	Initiative
 Ініціатива · Раунд	Initiative · Round
@@ -37,7 +37,7 @@ JSON із цього сайту, резервна копія або файл с�
 Атаки та заклинання	Attacks & spellcasting
 База (обладунок / 10)	Base (armor / 10)
 Без СПР	No DEX
-Благословення, Прискорення, Кислотна стріла…	Bless, Haste, Melf's Acid Arrow…
+Благословення, Прискорення, Кислотна стріла…	Bless, Haste, Acid Arrow…
 Бойові показники	Combat stats
 Бонус атаки	Attack bonus
 Бонус атаки заклинанням	Spell attack bonus
@@ -117,8 +117,7 @@ JSON із цього сайту, резервна копія або файл с�
 Кількість хітів	Hit points
 Кістки хітів	Hit Dice
 Легкі обладунки	Light armor
-Лист персонажа D&amp;D 5e	D&amp;D 5e Character Sheet
-Лист персонажа D&D 5e	D&D 5e Character Sheet
+Лист персонажа 5E	5E Character Sheet
 Лють, Ki, Канал божественності, Бойовий натхненник… Відновлюються на відпочинку автоматично.	Rage, Ki, Channel Divinity, Superiority Dice… Recharge on rests automatically.
 ММ	CP
 Магія	Arcana
@@ -674,6 +673,7 @@ JSON із цього сайту, резервна копія або файл с�
 Шкода люті	Rage damage
 Ще два заклинання з будь-якого класу.	Two more spells from any class.
 Ще дві навички з експертизою.	Two more skills with expertise.
+Перевага на Виживання для вистежування і на Інтелект для пригадування про обраний тип ворогів; одна мова.	Advantage on Survival checks to track and Intelligence checks to recall information about the chosen enemy type; one language.
 Ще один тип ворогів і ще одна мова.	One more enemy type and one more language.
 Ще один тип ворогів і ще одна місцевість.	One more enemy type and one more terrain.
 Ще одна улюблена місцевість.	One more favored terrain.
@@ -940,7 +940,7 @@ Markdown завантажено	Markdown downloaded
 шкода	damage
 шт	pcs
 із завадою	with disadvantage
-— Лист персонажа D&D 5e	— D&D 5e Character Sheet
+— Лист персонажа 5E	— 5E Character Sheet
 ↑ рівень	↑ level
 Інструменти	Tools
 Відпочинок	Rest

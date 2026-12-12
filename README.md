@@ -1,8 +1,8 @@
-# Лист персонажа D&D 5e
+# Лист персонажа 5E
 
-Інтерактивний лист персонажа для Dungeons & Dragons 5e українською та англійською. Він працює у вашому браузері без сервера й реєстрації. Інтернет потрібен лише один раз: щоб завантажити базу заклинань і предметів.
+Інтерактивний лист персонажа для настільної рольової гри п’ятої редакції (5E) українською та англійською. Він працює у вашому браузері без сервера й реєстрації. Інтернет потрібен лише один раз: щоб завантажити базу заклинань і предметів.
 
-*Interactive D&D 5e character sheet in Ukrainian and English. Runs entirely in the browser: no server, no account. Internet is needed only once, to download the spell and item library.*
+*Interactive 5E character sheet in Ukrainian and English. Runs entirely in the browser: no server, no account. Internet is needed only once, to download the spell and item library.*
 
 ## Можливості
 
@@ -19,15 +19,22 @@
 
 Персонажі зберігаються **лише у вашому браузері** (IndexedDB / localStorage) і нікуди не надсилаються. Якщо очистити дані браузера, персонажі зникнуть, тож періодично робіть резервну копію: **Експорт → Усі персонажі**.
 
-База для пошуку завантажується з dnd5eapi.co під час першого відкриття, зберігається в браузері й далі працює без інтернету. Дані персонажа туди не передаються. Джерело: D&D 5e SRD 5.1, Wizards of the Coast, CC BY 4.0.
+База для пошуку завантажується з dnd5eapi.co під час першого відкриття, зберігається в браузері й далі працює без інтернету. Дані персонажа туди не передаються. Це неофіційний фанатський проєкт, сумісний із п’ятою редакцією (5E compatible).
 
 Експортовані файли персонажів (`*.json`) не викладайте в репозиторій, у `.gitignore` вони вже виключені.
+
+## Attribution
+
+This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Material was shortened, reformatted and partly translated into Ukrainian.
 
 ## Структура
 
 ```
 index.html        розмітка сторінки
 css/styles.css    стилі та теми
+js/boot.js        мова й тема до першого показу сторінки
 js/i18n.js        переклад UA/EN
 js/data.js        дані: характеристики, навички, класи, стани, теми
 js/rules.js       розрахунки: рівні, комірки заклинань, здібності класів

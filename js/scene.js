@@ -58,6 +58,33 @@ const Scene = (() => {
     SCENE_ORDER.forEach(id => { elements[id] = { ...defaults(id), ...(pr.el[id] || {}), on: !!pr.el[id] }; });
     return { custom: true, preset: key, elements, particles: clone(pr.particles), overlays: [...pr.overlays], speed: 1, density: 1, opacity: 1, sheetAlpha: 72, boxAlpha: 93 };
   }
+  const hex = (v, d) => (/^#[0-9a-f]{3,8}$/i.test(String(v ?? '')) ? v : d);
+  const between = (v, lo, hi, d) => (v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.max(lo, Math.min(hi, Number(v))) : d);
+  function clean(s) {
+    const out = { custom: !!s.custom, preset: Object.hasOwn(SCENE_PRESETS, s.preset) ? s.preset : 'empty' };
+    [['speed', 0.05, 5], ['density', 0, 5], ['opacity', 0, 1], ['sheetAlpha', 0, 100], ['boxAlpha', 0, 100]].forEach(([k, lo, hi]) => { const v = between(s[k], lo, hi, null); if (v !== null) out[k] = v; });
+    if (s.elements && typeof s.elements === 'object') {
+      out.elements = {};
+      SCENE_ORDER.forEach(id => {
+        const e = s.elements[id]; if (!e || typeof e !== 'object') return;
+        const o = { on: !!e.on }; const d = defaults(id);
+        SCENE_EL[id].props.forEach(p => {
+          const v = e[p[0]]; if (v === undefined) return;
+          o[p[0]] = p[2] === 'range' ? between(v, p[3], p[4], d[p[0]]) : p[2] === 'color' ? hex(v, d[p[0]]) : p[2] === 'check' ? !!v : p[3].some(x => x[0] === v) ? v : d[p[0]];
+        });
+        out.elements[id] = o;
+      });
+    }
+    if (Array.isArray(s.particles)) out.particles = s.particles.filter(p => p && PARTICLE_TYPES.some(t => t[0] === p.type)).slice(0, 12).map(p => {
+      const o = { type: p.type, n: between(p.n, 0, 600, 20) };
+      if (Array.isArray(p.colors)) o.colors = p.colors.map(c => hex(c, '#ffffff')).slice(0, 12);
+      if (p.color !== undefined) o.color = hex(p.color, '#ffffff');
+      if (p.rain) o.rain = true; if (p.rise) o.rise = true;
+      return o;
+    });
+    if (Array.isArray(s.overlays)) out.overlays = s.overlays.filter(v => OVERLAYS.some(t => t[0] === v));
+    return out;
+  }
   function normalizeScene(s) {
     const base = fromPreset(s?.preset || 'empty');
     if (!s) return { ...base, custom: false };
@@ -219,7 +246,7 @@ const Scene = (() => {
     },
     apply(sceneCfg) { cfg = sceneCfg; render(); return this.fireLayers(); },
     fireLayers() { return fires.filter(f => f.n > 0).map((f, i) => ({ type: 'fire', n: Math.round(f.n), anchor: () => { const g = fires[i] || f; const p = toScreen(g.vx, g.vy); return { x: p.x, y: p.y, s: p.s * g.k }; }, key: 'fire' + i })); },
-    fromPreset, normalizeScene, defaults,
+    fromPreset, normalizeScene, clean, defaults,
     signature: c => JSON.stringify(c)
   };
 })();

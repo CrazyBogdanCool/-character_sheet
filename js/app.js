@@ -120,9 +120,28 @@ function deepMerge(def, obj) {
   }
   return obj === undefined || obj === null ? def : obj;
 }
+const safeHex = v => (/^#[0-9a-f]{3,8}$/i.test(String(v ?? '')) ? v : '');
+const safeImage = v => (/^data:image\/(png|jpe?g|webp|gif|avif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(String(v ?? '')) ? v : '');
+function safeTypes(def, obj) {
+  for (const k of Object.keys(def)) {
+    const d = def[k], v = obj[k];
+    if (v === undefined || v === null) continue;
+    if (typeof d === 'number') { if (v !== '' && !Number.isFinite(Number(v))) obj[k] = d; else if (typeof v === 'object' || typeof v === 'boolean') obj[k] = d; }
+    else if (typeof d === 'boolean') obj[k] = !!v;
+    else if (typeof d === 'string') { if (typeof v === 'object') obj[k] = d; }
+    else if (d && typeof d === 'object' && !Array.isArray(d)) safeTypes(d, v);
+  }
+}
 function normalize(o) {
   const src = o || {};
-  const c = deepMerge(newCharacter(), src);
+  const def = newCharacter(); const c = deepMerge(def, src); const limit = (v, max) => Math.max(0, Math.min(max, Math.floor(num(v))));
+  safeTypes(def, c);
+  Object.entries(LISTS).forEach(([name, get]) => { const list = get(c); const good = list.filter(it => it && typeof it === 'object' && !Array.isArray(it)); list.splice(0, list.length, ...good); const d = NEW[name](1); good.forEach(it => safeTypes(d, it)); });
+  c.avatar = safeImage(c.avatar); c.meta.bg = safeImage(c.meta.bg); c.meta.accent = safeHex(c.meta.accent);
+  c.meta.colors = Object.fromEntries(Object.entries(c.meta.colors || {}).filter(([k, v]) => COLOR_FIELDS.some(f => f[0] === k) && safeHex(v)));
+  if (c.meta.scene) c.meta.scene = typeof c.meta.scene === 'object' ? Scene.clean(c.meta.scene) : null;
+  [...Object.values(c.spellcasting.slots), c.spellcasting.pactSlot].forEach(s => { s.max = limit(s.max, 30); s.used = limit(s.used, 30); });
+  c.house.deathSaves = limit(c.house.deathSaves, 20) || 3;
   const safeId = v => /^[\w-]{1,64}$/.test(String(v ?? ''));
   if (!safeId(c.id)) c.id = uid();
   Object.values(LISTS).forEach(get => get(c).forEach(it => { if (!safeId(it.id)) it.id = uid(); }));
@@ -633,7 +652,7 @@ function refresh() {
 
   $('#csName').textContent = state.name || tr('Новий персонаж');
   $('#csClass').textContent = `${classSummary(state)} · ${tr('рів.')} ${C.level}`;
-  document.title = `${state.name || tr('Новий персонаж')} — ${tr('Лист персонажа D&D 5e')}`;
+  document.title = `${state.name || tr('Новий персонаж')} — ${tr('Лист персонажа 5E')}`;
   renderAvatar();
   clearTimeout(advTimer); advTimer = setTimeout(() => { if (typeof updateAdvBadge === "function") updateAdvBadge(); }, 250);
 }
@@ -1107,7 +1126,7 @@ async function renderCharList() {
     const t = THEME_BY_ID[c.meta?.themeByClass ? 'cls-' + c.classes?.[0]?.cls : c.meta?.theme] || THEME_BY_ID.parchment;
     const lvl = (c.classes || []).reduce((s, k) => s + num(k.level), 0) || 1;
     ul.append(h('li', { class: 'char-card' + (c.id === state.id ? ' current' : ''), 'data-cid': c.id, style: `--cc:${c.meta?.accent || t.vars.accent}` },
-      h('div', { class: 'cc-ava', 'data-notr': '' }, c.avatar ? h('img', { src: c.avatar, alt: '' }) : h('span', {}, (c.name || '?').slice(0, 1).toUpperCase())),
+      h('div', { class: 'cc-ava', 'data-notr': '' }, safeImage(c.avatar) ? h('img', { src: c.avatar, alt: '' }) : h('span', {}, (c.name || '?').slice(0, 1).toUpperCase())),
       h('div', { class: 'cc-info' }, h('b', { 'data-notr': '' }, c.name || tr('Без імені')), h('span', { 'data-notr': '' }, `${classSummary(normalizeLite(c))} · ${tr('рів.')} ${lvl}`),
         h('small', {}, `${t.name} · змінено ${new Date(c.updated || Date.now()).toLocaleString('uk-UA', { dateStyle: 'short', timeStyle: 'short' })}`)),
       h('div', { class: 'cc-actions' },
